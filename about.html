@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Little Sprouts Kindergarten</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(240, 249, 255, 0.9) 0%, rgba(240, 253, 244, 0.9) 100%);
+        }
+        
+        .btn-primary {
+            background-color: #4F46E5;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #4338CA;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: #10B981;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #0DA271;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background-color: #10B981;
+            bottom: -12px;
+            left: 20%;
+            border-radius: 2px;
+        }
+        
+        .playful-text {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+        }
+        
+        .mission-bg {
+            background: linear-gradient(135deg, #4F46E5 0%, #10B981 100%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: #4F46E5;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 10px);
+            background-color: #E5E7EB;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4F46E5 0%, #10B981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-card {
+            border-radius: 1rem;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .values-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .nav-active {
+            color: #4F46E5;
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: #4F46E5;
+            bottom: -5px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-menu:target {
+            max-height: 300px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-indigo-100 p-3 rounded-full">
+                        <i class="fas fa-child text-indigo-600 text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800 playful-text">Little Sprouts</h1>
+                        <p class="text-sm text-gray-600">Kindergarten & Early Learning Center</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex space-x-10">
+                    <a href="index.html" class="text-gray-700 hover:text-indigo-600 font-medium transition relative pb-1">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-indigo-600 font-medium transition relative pb-1 nav-active">About</a>
+                    <a href="programs.html" class="text-gray-700 hover:text-indigo-600 font-medium transition relative pb-1">Programs</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-indigo-600 font-medium transition relative pb-1">Contact</a>
+                    <a href="login.html" class="text-gray-700 hover:text-indigo-600 font-medium transition relative pb-1">Login</a>
+                </nav>
+                
+                <!-- CTA Button -->
+                <div class="flex items-center space-x-4">
+                    <a href="register.html" class="btn-primary">
+                        <i class="fas fa-user-plus mr-2"></i> Register
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <a href="#mobile-menu" class="lg:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="mobile-menu lg:hidden bg-white">
+                <div class="flex flex-col space-y-4 py-4">
+                    <a href="index.html" class="text-gray-700 hover:text-indigo-600 font-medium transition pb-2 border-b">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-indigo-600 font-medium transition pb-2 border-b nav-active">About</a>
+                    <a href="programs.html" class="text-gray-700 hover:text-indigo-600 font-medium transition pb-2 border-b">Programs</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-indigo-600 font-medium transition pb-2 border-b">Contact</a>
+                    <a href="login.html" class="text-gray-700 hover:text-indigo-600 font-medium transition pb-2 border-b">Login</a>
+                    <a href="register.html" class="text-gray-700 hover:text-indigo-600 font-medium transition pb-2 border-b">Register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-16 pb-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0">
+                    <div class="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full font-medium mb-6">
+                        <i class="fas fa-history mr-2"></i> Since 2010
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight mb-6">
+                        Our Story: Nurturing <span class="text-indigo-600">Young Minds</span> Since Day One
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8">
+                        For over a decade, Little Sprouts Kindergarten has been a trusted early education partner for hundreds of families, providing a foundation for lifelong learning through exploration, creativity, and play.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#mission" class="btn-primary">
+                            <i class="fas fa-bullseye mr-2"></i> Our Mission
+                        </a>
+                        <a href="#team" class="btn-secondary">
+                            <i class="fas fa-users mr-2"></i> Meet Our Team
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1516627145497-ae6950a6d0c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                                 alt="Teacher with children in kindergarten" class="w-full h-96 object-cover">
+                        </div>
+                        <!-- Floating Stats -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-lg w-64">
+                            <div class="text-center">
+                                <div class="stat-number">13+</div>
+                                <div class="text-gray-700 font-bold">Years of Excellence</div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -top-6 -right-6 bg-white p-6 rounded-2xl shadow-lg w-64">
+                            <div class="text-center">
+                                <div class="stat-number">98%</div>
+                                <div class="text-gray-700 font-bold">Parent Satisfaction</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section id="mission" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 section-title">Our Mission & Vision</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                <div class="mission-bg text-white p-10 rounded-3xl">
+                    <div class="bg-white bg-opacity-20 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-bullseye text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">Our Mission</h3>
+                    <p class="text-lg mb-6">
+                        To provide a nurturing, safe, and stimulating environment where children can develop socially, emotionally, intellectually, and physically at their own pace through play-based learning and exploration.
+                    </p>
+                    <p class="text-lg">
+                        We are committed to fostering a love for learning that will last a lifetime while building a strong foundation for future academic success.
+                    </p>
+                </div>
+                
+                <div class="bg-yellow-50 p-10 rounded-3xl">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-eye text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Our Vision</h3>
+                    <p class="text-lg text-gray-700 mb-6">
+                        To be the leading early childhood education center that sets the standard for excellence in nurturing young minds, inspiring creativity, and preparing children for a successful transition to elementary school and beyond.
+                    </p>
+                    <p class="text-lg text-gray-700">
+                        We envision a community where every child has access to high-quality early education that celebrates their unique potential.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Our Philosophy -->
+            <div class="bg-gray-50 p-10 rounded-3xl">
+                <div class="text-center mb-10">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Our Educational Philosophy</h3>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                        At Little Sprouts, we believe that every child is unique and deserves an educational environment that nurtures their individual strengths while building essential skills for future success.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center p-6">
+                        <div class="values-icon bg-indigo-100">
+                            <i class="fas fa-child text-indigo-600 text-3xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-3">Child-Centered Learning</h4>
+                        <p class="text-gray-600">
+                            We follow children's interests and pace, allowing them to take an active role in their learning journey.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center p-6">
+                        <div class="values-icon bg-green-100">
+                            <i class="fas fa-seedling text-green-600 text-3xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-3">Holistic Development</h4>
+                        <p class="text-gray-600">
+                            We focus on social, emotional, cognitive, and physical development through balanced activities.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center p-6">
+                        <div class="values-icon bg-yellow-100">
+                            <i class="fas fa-hands-helping text-yellow-600 text-3xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-3">Play-Based Approach</h4>
+                        <p class="text-gray-600">
+                            We recognize play as the primary vehicle for learning and discovery in early childhood.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our History -->
+    <section class="py-20 bg-indigo-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 section-title">Our Journey</h2>
+            
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-8">A Legacy of Excellence in Early Education</h3>
+                    
+                    <div class="space-y-8">
+                        <div class="timeline-item">
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">2010: Humble Beginnings</h4>
+                            <p class="text-gray-600">
+                                Little Sprouts Kindergarten was founded by Maria Johnson, an early childhood educator with over 20 years of experience. Starting with just 12 children and 2 teachers.
+                            </p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">2013: First Expansion</h4>
+                            <p class="text-gray-600">
+                                Due to growing demand, we expanded our facility to accommodate 50 children and added specialized programs for different age groups.
+                            </p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">2016: Accreditation Achieved</h4>
+                            <p class="text-gray-600">
+                                We earned accreditation from the National Association for the Education of Young Children (NAEYC).
+                            </p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">2020: Innovative Learning Spaces</h4>
+                            <p class="text-gray-600">
+                                We renovated our outdoor learning environment and added STEAM labs to foster creativity and critical thinking.
+                            </p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">2023: Today & Beyond</h4>
+                            <p class="text-gray-600">
+                                Now serving over 200 families with a team of 28 dedicated educators, we continue to innovate while staying true to our founding principles.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1596495578066-4c46e58a1369?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" 
+                             alt="Children playing in kindergarten outdoor area" class="w-full h-96 object-cover">
+                    </div>
+                    
+                    <!-- Founder's Note -->
+                    <div class="bg-white mt-8 p-8 rounded-3xl shadow-lg">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-user-tie text-indigo-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Maria Johnson</h4>
+                                <p class="text-gray-600">Founder & Director</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">
+                            "When I started Little Sprouts, I envisioned a place where children would be excited to come every day—a place that felt like a second home. Seeing how we've grown while staying true to our core values fills me with immense pride."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team -->
+    <section id="team" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 section-title">Meet Our Dedicated Team</h2>
+            <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-16">
+                Our certified educators are passionate about early childhood development and bring creativity, warmth, and expertise to every classroom.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="team-card">
+                    <div class="bg-indigo-100 h-64 flex items-center justify-center">
+                        <i class="fas fa-user-tie text-indigo-600 text-7xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Maria Johnson</h3>
+                        <p class="text-green-600 font-medium mb-4">Founder & Director</p>
+                        <p class="text-gray-600 text-sm mb-4">
+                            M.Ed. in Early Childhood Education, 25+ years of experience
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="bg-green-100 h-64 flex items-center justify-center">
+                        <i class="fas fa-chalkboard-teacher text-green-600 text-7xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">David Chen</h3>
+                        <p class="text-green-600 font-medium mb-4">Head Teacher - Pre-K</p>
+                        <p class="text-gray-600 text-sm mb-4">
+                            B.Ed. in Elementary Education, Specialization in Literacy
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="bg-yellow-100 h-64 flex items-center justify-center">
+                        <i class="fas fa-music text-yellow-600 text-7xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Sophia Williams</h3>
+                        <p class="text-green-600 font-medium mb-4">Preschool Teacher & Music Specialist</p>
+                        <p class="text-gray-600 text-sm mb-4">
+                            B.A. in Music Education, Early Childhood Certification
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="bg-blue-100 h-64 flex items-center justify-center">
+                        <i class="fas fa-seedling text-blue-600 text-7xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">James Wilson</h3>
+                        <p class="text-green-600 font-medium mb-4">Toddler Program Lead</p>
+                        <p class="text-gray-600 text-sm mb-4">
+                            M.A. in Child Development, Specialization in Social-Emotional Learning
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-gray-600 mb-8">
+                    All our teachers hold early childhood education certifications and participate in ongoing professional development.
+                </p>
+                <a href="contact.html" class="btn-primary">
+                    <i class="fas fa-calendar-alt mr-2"></i> Schedule a Visit
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats & Accreditation -->
+    <section class="py-20 bg-gray-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Commitment in Numbers</h2>
+                <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+                    We measure our success by the smiles, growth, and confidence we see in our children every day.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
+                <div class="stat-card">
+                    <div class="stat-number">240+</div>
+                    <h3 class="text-gray-800 font-bold text-lg">Happy Children</h3>
+                    <p class="text-gray-600">Currently enrolled</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">28</div>
+                    <h3 class="text-gray-800 font-bold text-lg">Dedicated Staff</h3>
+                    <p class="text-gray-600">Certified educators</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">8:1</div>
+                    <h3 class="text-gray-800 font-bold text-lg">Student-Teacher Ratio</h3>
+                    <p class="text-gray-600">Better than state requirements</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">13</div>
+                    <h3 class="text-gray-800 font-bold text-lg">Years of Excellence</h3>
+                    <p class="text-gray-600">Since 2010</p>
+                </div>
+            </div>
+            
+            <!-- Accreditations -->
+            <div class="bg-white rounded-3xl p-10">
+                <h3 class="text-2xl font-bold text-center text-gray-800 mb-10">Our Accreditations</h3>
+                <div class="flex flex-wrap justify-center items-center gap-10">
+                    <div class="text-center">
+                        <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-award text-green-600 text-3xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800">NAEYC Accredited</h4>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-blue-600 text-3xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800">State Licensed</h4>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-handshake text-purple-600 text-3xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800">Community Partners</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-indigo-600 to-green-500">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-2/3 mb-10 lg:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                        Experience the Little Sprouts Difference
+                    </h2>
+                    <p class="text-lg text-white opacity-90">
+                        Schedule a personal tour to see our facilities, meet our team, and discover how we can partner in your child's early education journey.
+                    </p>
+                </div>
+                <div class="lg:w-1/3 text-center lg:text-right">
+                    <a href="contact.html" class="bg-white text-indigo-600 hover:bg-gray-100 font-bold py-4 px-8 rounded-xl text-lg inline-block transition transform hover:-translate-y-1 shadow-xl">
+                        <i class="fas fa-calendar-check mr-3"></i> Schedule a Tour
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="bg-indigo-100 p-2 rounded-full">
+                            <i class="fas fa-child text-indigo-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold">Little Sprouts</h2>
+                            <p class="text-xs text-gray-300">Kindergarten & Early Learning</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        Nurturing young minds with care, creativity, and excellence since 2010.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="text-gray-300 hover:text-white transition">About Us</a></li>
+                        <li><a href="programs.html" class="text-gray-300 hover:text-white transition">Programs</a></li>
+                        <li><a href="contact.html" class="text-gray-300 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Programs</h3>
+                    <ul class="space-y-3">
+                        <li><a href="programs.html#toddler" class="text-gray-300 hover:text-white transition">Toddler Program</a></li>
+                        <li><a href="programs.html#preschool" class="text-gray-300 hover:text-white transition">Preschool</a></li>
+                        <li><a href="programs.html#prek" class="text-gray-300 hover:text-white transition">Pre-Kindergarten</a></li>
+                        <li><a href="programs.html#summer" class="text-gray-300 hover:text-white transition">Summer Camp</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Contact Info</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-3 mt-1 text-indigo-400"></i>
+                            <span class="text-gray-300">123 Education Lane, Learning City, LC 12345</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-indigo-400"></i>
+                            <span class="text-gray-300">(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-indigo-400"></i>
+                            <span class="text-gray-300">info@littlesprouts.edu</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-10 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Little Sprouts Kindergarten. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

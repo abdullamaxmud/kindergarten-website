@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Little Sprouts Kindergarten</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(240, 249, 255, 0.9) 0%, rgba(240, 253, 244, 0.9) 100%);
+        }
+        
+        .btn-primary {
+            background-color: #4F46E5;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #4338CA;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: #10B981;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #0DA271;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background-color: #10B981;
+            bottom: -12px;
+            left: 20%;
+            border-radius: 2px;
+        }
+        
+        .playful-text {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+        }
+        
+        .nav-active {
+            color: #4F46E5;
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: #4F46E5;
+            bottom: -5px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-menu:target {
+            max-height: 300px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-indigo-100 p-3 rounded-full">
+                        <i class="fas fa-child text-indigo-600 text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800 playful-text">Little Sprouts</h1>
+                        <p class="text-sm text-gray-600">Kindergarten & Early Learning Center</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex space-x-10">
+                    <a href="index.html" class="text-gray-700 hover:text-indigo-600 font-medium transition relative pb-1">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-indigo-600 font-medium transition relative pb-1">About</a>
+                    <a href="programs.html" class="text-gray-700 hover:text-indigo-600 font-medium transition relative pb-1">Programs</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-indigo-600 font-medium transition relative pb-1 nav-active">Contact</a>
+                    <a href="login.html" class="text-gray-700 hover:text-indigo-600 font-medium transition relative pb-1">Login</a>
+                </nav>
+                
+                <!-- CTA Button -->
+                <div class="flex items-center space-x-4">
+                    <a href="register.html" class="btn-primary">
+                        <i class="fas fa-user-plus mr-2"></i> Register
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <a href="#mobile-menu" class="lg:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="mobile-menu lg:hidden bg-white">
+                <div class="flex flex-col space-y-4 py-4">
+                    <a href="index.html" class="text-gray-700 hover:text-indigo-600 font-medium transition pb-2 border-b">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-indigo-600 font-medium transition pb-2 border-b">About</a>
+                    <a href="programs.html" class="text-gray-700 hover:text-indigo-600 font-medium transition pb-2 border-b">Programs</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-indigo-600 font-medium transition pb-2 border-b nav-active">Contact</a>
+                    <a href="login.html" class="text-gray-700 hover:text-indigo-600 font-medium transition pb-2 border-b">Login</a>
+                    <a href="register.html" class="text-gray-700 hover:text-indigo-600 font-medium transition pb-2 border-b">Register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-16 pb-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0">
+                    <div class="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full font-medium mb-6">
+                        <i class="fas fa-comments mr-2"></i> We're Here to Help
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight mb-6">
+                        Get in <span class="text-indigo-600">Touch</span> With <span class="text-green-500">Little Sprouts</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Have questions about our programs, schedule a tour, or want to learn more about enrollment? We're here to help you every step of the way.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#tour" class="btn-primary">
+                            <i class="fas fa-calendar-alt mr-2"></i> Schedule a Tour
+                        </a>
+                        <a href="tel:5551234567" class="btn-secondary">
+                            <i class="fas fa-phone mr-2"></i> Call Now:+252613496697
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                                 alt="Teacher helping children in classroom" class="w-full h-96 object-cover">
+                        </div>
+                        <!-- Floating Elements -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl shadow-lg w-64">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-indigo-600 mb-2">24h</div>
+                                <div class="text-gray-700 font-bold">Response Time</div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -top-6 -right-6 bg-white p-5 rounded-2xl shadow-lg w-64">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-green-600 mb-2">Mon-Fri</div>
+                                <div class="text-gray-700 font-bold">7:00 AM - 6:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Methods -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 section-title">How to Reach Us</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center p-8 bg-gray-50 rounded-2xl card-hover">
+                    <div class="contact-icon bg-indigo-100 mx-auto">
+                        <i class="fas fa-phone text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Call Us</h3>
+                    <p class="text-gray-600 mb-6">
+                        Speak directly with our admissions team during business hours.
+                    </p>
+                    <a href="tel:5551234567" class="text-indigo-600 font-bold text-lg">
+                        +252613496697
+                    </a>
+                </div>
+                
+                <div class="text-center p-8 bg-gray-50 rounded-2xl card-hover">
+                    <div class="contact-icon bg-green-100 mx-auto">
+                        <i class="fas fa-envelope text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Email Us</h3>
+                    <p class="text-gray-600 mb-6">
+                        Send us your questions and we'll respond within 24 hours.
+                    </p>
+                    <a href="mailto:info@littlesprouts.edu" class="text-green-600 font-bold text-lg">
+                        info@littlesprouts.edu
+                    </a>
+                </div>
+                
+                <div class="text-center p-8 bg-gray-50 rounded-2xl card-hover">
+                    <div class="contact-icon bg-yellow-100 mx-auto">
+                        <i class="fas fa-map-marker-alt text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Visit Us</h3>
+                    <p class="text-gray-600 mb-6">
+                        Schedule a tour to see our facility and meet our team.
+                    </p>
+                    <a href="#tour" class="text-yellow-600 font-bold text-lg">
+                        Hodan district <br> mogadishu somalia
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Info -->
+    <section class="py-20 bg-indigo-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Contact Form -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-8">Send Us a Message</h2>
+                    
+                    <form action="#" method="POST" class="bg-white p-8 rounded-2xl shadow-lg">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 font-medium mb-2">Full Name *</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Your name">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 font-medium mb-2">Email Address *</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="you@example.com">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="phone" class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="(555) 123-4567">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="child-age" class="block text-gray-700 font-medium mb-2">Child's Age</label>
+                            <select id="child-age" name="child-age" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="">Select age range</option>
+                                <option value="under-2">Under 2 years</option>
+                                <option value="2-3">2-3 years (Toddler)</option>
+                                <option value="3-4">3-4 years (Preschool)</option>
+                                <option value="4-5">4-5 years (Pre-K)</option>
+                                <option value="5-6">5-6 years (Kindergarten)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Your Message *</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Tell us how we can help you..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info & Map -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-8">Visit Our Campus</h2>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-lg mb-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Location & Hours</h3>
+                        
+                        <div class="space-y-6 mb-8">
+                            <div class="flex items-start">
+                                <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt text-indigo-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Address</h4>
+                                    <p class="text-gray-600">123 Education Lane, Learning City, LC 12345</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-green-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-clock text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Operating Hours</h4>
+                                    <p class="text-gray-600">Monday - Friday: 7:00 AM - 6:00 PM</p>
+                                    <p class="text-gray-600 text-sm">Saturday: 8:00 AM - 12:00 PM (Tours only)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-yellow-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone text-yellow-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Phone & Email</h4>
+                                    <p class="text-gray-600">(555) 123-4567</p>
+                                    <p class="text-gray-600">info@littlesprouts.edu</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Map Placeholder -->
+                        <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-map text-gray-400 text-5xl mb-4"></i>
+                                <p class="text-gray-600">Interactive Map Would Appear Here</p>
+                                <p class="text-gray-500 text-sm mt-2">(In a real website, you would embed Google Maps)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Preview -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Frequently Asked Questions</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="border-b pb-4">
+                                <h4 class="font-bold text-gray-800 mb-2">What are your enrollment requirements?</h4>
+                                <p class="text-gray-600 text-sm">
+                                    Children must be between 2-6 years old and up-to-date on vaccinations. We require a registration form and health records.
+                                </p>
+                            </div>
+                            
+                            <div class="border-b pb-4">
+                                <h4 class="font-bold text-gray-800 mb-2">Do you offer part-time programs?</h4>
+                                <p class="text-gray-600 text-sm">
+                                    Yes, we offer 2-day, 3-day, and 5-day options for most age groups. Contact us for specific availability.
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-2">What is your teacher-to-student ratio?</h4>
+                                <p class="text-gray-600 text-sm">
+                                    Our ratios exceed state requirements: 6:1 for toddlers, 8:1 for preschool, and 10:1 for Pre-K.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="text-indigo-600 font-medium mt-6 inline-block">
+                            View all FAQs <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule a Tour -->
+    <section id="tour" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 section-title">Schedule a Personal Tour</h2>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-green-50 p-8 rounded-3xl">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Experience Little Sprouts Firsthand</h3>
+                    <p class="text-gray-600 mb-8">
+                        The best way to understand our approach is to see it in action. Schedule a personal tour to:
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                        <div class="flex items-start">
+                            <div class="bg-green-100 p-2 rounded-full mr-4">
+                                <i class="fas fa-eye text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-2">See Our Facilities</h4>
+                                <p class="text-gray-600 text-sm">Tour our classrooms, playgrounds, and learning spaces</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-green-100 p-2 rounded-full mr-4">
+                                <i class="fas fa-users text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-2">Meet Our Teachers</h4>
+                                <p class="text-gray-600 text-sm">Connect with our passionate early childhood educators</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-green-100 p-2 rounded-full mr-4">
+                                <i class="fas fa-graduation-cap text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-2">Learn About Curriculum</h4>
+                                <p class="text-gray-600 text-sm">Understand our play-based learning approach</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-green-100 p-2 rounded-full mr-4">
+                                <i class="fas fa-question-circle text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-2">Get Your Questions Answered</h4>
+                                <p class="text-gray-600 text-sm">Discuss programs, schedules, and tuition</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="#contact-form" class="btn-primary inline-block">
+                            <i class="fas fa-calendar-check mr-2"></i> Schedule Your Tour Now
+                        </a>
+                        <p class="text-gray-600 mt-4">
+                            Or call us at <a href="tel:5551234567" class="text-indigo-600 font-medium">(555) 123-4567</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-indigo-600 to-green-500">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-2/3 mb-10 lg:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                        Ready to Start Your Child's Journey?
+                    </h2>
+                    <p class="text-lg text-white opacity-90">
+                        Contact us today to schedule a tour or begin the enrollment process. Spaces are limited!
+                    </p>
+                </div>
+                <div class="lg:w-1/3 text-center lg:text-right">
+                    <a href="tel:5551234567" class="bg-white text-indigo-600 hover:bg-gray-100 font-bold py-4 px-8 rounded-xl text-lg inline-block transition transform hover:-translate-y-1 shadow-xl">
+                        <i class="fas fa-phone mr-3"></i> Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="bg-indigo-100 p-2 rounded-full">
+                            <i class="fas fa-child text-indigo-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold">Little Sprouts</h2>
+                            <p class="text-xs text-gray-300">Kindergarten & Early Learning</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        Nurturing young minds with care, creativity, and excellence since 2010.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="text-gray-300 hover:text-white transition">About Us</a></li>
+                        <li><a href="programs.html" class="text-gray-300 hover:text-white transition">Programs</a></li>
+                        <li><a href="contact.html" class="text-gray-300 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Programs</h3>
+                    <ul class="space-y-3">
+                        <li><a href="programs.html#toddler" class="text-gray-300 hover:text-white transition">Toddler Program</a></li>
+                        <li><a href="programs.html#preschool" class="text-gray-300 hover:text-white transition">Preschool</a></li>
+                        <li><a href="programs.html#prek" class="text-gray-300 hover:text-white transition">Pre-Kindergarten</a></li>
+                        <li><a href="programs.html#summer" class="text-gray-300 hover:text-white transition">Summer Camp</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Contact Info</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-3 mt-1 text-indigo-400"></i>
+                            <span class="text-gray-300">123 Education Lane, Learning City, LC 12345</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-indigo-400"></i>
+                            <span class="text-gray-300">(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-indigo-400"></i>
+                            <span class="text-gray-300">info@littlesprouts.edu</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-10 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Little Sprouts Kindergarten. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

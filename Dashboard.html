@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard | Little Sprouts Kindergarten</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .sidebar-gradient {
+            background: linear-gradient(135deg, #4F46E5 0%, #10B981 100%);
+        }
+        
+        .btn-primary {
+            background-color: #4F46E5;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #4338CA;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card {
+            border-left: 4px solid;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar-link {
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .sidebar-link:hover, .sidebar-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-menu:target {
+            max-height: 300px;
+        }
+        
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background-color: #D1FAE5;
+            color: #065F46;
+        }
+        
+        .badge-warning {
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+        
+        .badge-info {
+            background-color: #DBEAFE;
+            color: #1E40AF;
+        }
+        
+        .notification-dot {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #EF4444;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-indigo-100 p-3 rounded-full">
+                        <i class="fas fa-child text-indigo-600 text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">Little Sprouts</h1>
+                        <p class="text-sm text-gray-600">Parent Dashboard</p>
+                    </div>
+                </div>
+                
+                <!-- User Info -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <div class="text-right">
+                        <p class="font-bold text-gray-800">Engr abdull</p>
+                        <p class="text-sm text-gray-600">Parent of Emily (4 years)</p>
+                    </div>
+                    <div class="relative">
+                        <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-indigo-600"></i>
+                        </div>
+                        <div class="notification-dot"></div>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <a href="#mobile-menu" class="lg:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="mobile-menu lg:hidden bg-white mt-4">
+                <div class="flex flex-col space-y-4 py-4">
+                    <a href="#dashboard" class="sidebar-link active text-white bg-indigo-600">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#children" class="sidebar-link text-gray-700">
+                        <i class="fas fa-child"></i>
+                        <span>Children</span>
+                    </a>
+                    <a href="#reports" class="sidebar-link text-gray-700">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Reports</span>
+                    </a>
+                    <a href="#payments" class="sidebar-link text-gray-700">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Payments</span>
+                    </a>
+                    <a href="#messages" class="sidebar-link text-gray-700">
+                        <i class="fas fa-envelope"></i>
+                        <span>Messages</span>
+                        <span class="badge badge-success ml-auto">3</span>
+                    </a>
+                    <a href="index.html" class="sidebar-link text-gray-700">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="flex">
+        <!-- Sidebar -->
+        <div class="hidden lg:flex lg:w-64 sidebar-gradient min-h-screen flex-col p-6">
+            <div class="mb-10">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">Engr abdull</h3>
+                        <p class="text-white text-opacity-80 text-sm">Parent Account</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white bg-opacity-20 p-3 rounded-lg">
+                    <p class="text-white text-sm mb-2">Child: <span class="font-bold">Emily Smith</span></p>
+                    <p class="text-white text-sm">Program: <span class="font-bold">Preschool</span></p>
+                </div>
+            </div>
+            
+            <nav class="space-y-2">
+                <a href="#dashboard" class="sidebar-link active text-white">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#children" class="sidebar-link text-white">
+                    <i class="fas fa-child"></i>
+                    <span>Children</span>
+                </a>
+                <a href="#reports" class="sidebar-link text-white">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Progress Reports</span>
+                </a>
+                <a href="#attendance" class="sidebar-link text-white">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="#payments" class="sidebar-link text-white">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                    <span class="badge badge-warning ml-auto">Pending</span>
+                </a>
+                <a href="#messages" class="sidebar-link text-white">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                    <span class="badge badge-success ml-auto">3</span>
+                </a>
+                <a href="#calendar" class="sidebar-link text-white">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Calendar</span>
+                </a>
+                <a href="#documents" class="sidebar-link text-white">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Documents</span>
+                </a>
+            </nav>
+            
+            <div class="mt-auto pt-6 border-t border-white border-opacity-20">
+                <a href="#settings" class="sidebar-link text-white">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="index.html" class="sidebar-link text-white">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Dashboard Content -->
+        <div class="flex-1 p-4 md:p-6">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-r from-indigo-500 to-green-500 text-white rounded-2xl p-6 mb-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold mb-2">Welcome back, Abdull!</h1>
+                        <p class="text-white text-opacity-90">Here's what's happening with Emily today</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <span class="badge badge-success text-white bg-white bg-opacity-20">Last login: Today, 9:42 AM</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="stat-card border-indigo-500">
+                    <div class="flex items-center">
+                        <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-calendar-check text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Attendance</p>
+                            <h3 class="text-2xl font-bold text-gray-800">95%</h3>
+                        </div>
+                    </div>
+                    <p class="text-green-600 text-sm mt-2">+2% from last month</p>
+                </div>
+                
+                <div class="stat-card border-green-500">
+                    <div class="flex items-center">
+                        <div class="bg-green-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-star text-green-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Progress Score</p>
+                            <h3 class="text-2xl font-bold text-gray-800">88%</h3>
+                        </div>
+                    </div>
+                    <p class="text-green-600 text-sm mt-2">Excellent progress</p>
+                </div>
+                
+                <div class="stat-card border-yellow-500">
+                    <div class="flex items-center">
+                        <div class="bg-yellow-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-file-invoice-dollar text-yellow-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Balance Due</p>
+                            <h3 class="text-2xl font-bold text-gray-800">$450</h3>
+                        </div>
+                    </div>
+                    <p class="text-red-600 text-sm mt-2">Due in 5 days</p>
+                </div>
+                
+                <div class="stat-card border-blue-500">
+                    <div class="flex items-center">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-comments text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Unread Messages</p>
+                            <h3 class="text-2xl font-bold text-gray-800">3</h3>
+                        </div>
+                    </div>
+                    <p class="text-blue-600 text-sm mt-2">From teachers</p>
+                </div>
+            </div>
+            
+            <!-- Two Column Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Left Column -->
+                <div class="space-y-8">
+                    <!-- Today's Activities -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-bold text-gray-800">Today's Activities</h2>
+                            <span class="badge badge-info">Preschool Class</span>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <div class="bg-indigo-100 p-2 rounded-full mr-4">
+                                    <i class="fas fa-palette text-indigo-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-gray-800">Art & Creativity</h4>
+                                    <p class="text-gray-600 text-sm">9:00 AM - 10:00 AM</p>
+                                </div>
+                                <span class="badge badge-success">Completed</span>
+                            </div>
+                            
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <div class="bg-green-100 p-2 rounded-full mr-4">
+                                    <i class="fas fa-book text-green-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-gray-800">Story Time</h4>
+                                    <p class="text-gray-600 text-sm">10:30 AM - 11:00 AM</p>
+                                </div>
+                                <span class="badge badge-success">Completed</span>
+                            </div>
+                            
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <div class="bg-yellow-100 p-2 rounded-full mr-4">
+                                    <i class="fas fa-seedling text-yellow-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-gray-800">Outdoor Play</h4>
+                                    <p class="text-gray-600 text-sm">11:30 AM - 12:30 PM</p>
+                                </div>
+                                <span class="badge badge-warning">In Progress</span>
+                            </div>
+                            
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <div class="bg-blue-100 p-2 rounded-full mr-4">
+                                    <i class="fas fa-utensils text-blue-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-gray-800">Lunch Time</h4>
+                                    <p class="text-gray-600 text-sm">12:30 PM - 1:30 PM</p>
+                                </div>
+                                <span class="badge badge-info">Upcoming</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <a href="#full-schedule" class="text-indigo-600 font-medium flex items-center">
+                                View Full Weekly Schedule <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Messages -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-bold text-gray-800">Recent Messages</h2>
+                            <a href="#messages" class="text-indigo-600 text-sm font-medium">View All</a>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-4 bg-blue-50 rounded-lg">
+                                <div class="flex items-start mb-3">
+                                    <div class="bg-blue-100 p-2 rounded-full mr-3">
+                                        <i class="fas fa-chalkboard-teacher text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Ms. Williams</h4>
+                                        <p class="text-gray-600 text-sm">Preschool Teacher</p>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-auto">2 hours ago</span>
+                                </div>
+                                <p class="text-gray-700">
+                                    Emily had a wonderful day today! She shared her toys during playtime and helped clean up.
+                                </p>
+                            </div>
+                            
+                            <div class="p-4 bg-green-50 rounded-lg">
+                                <div class="flex items-start mb-3">
+                                    <div class="bg-green-100 p-2 rounded-full mr-3">
+                                        <i class="fas fa-bell text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">School Announcement</h4>
+                                        <p class="text-gray-600 text-sm">Little Sprouts</p>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-auto">1 day ago</span>
+                                </div>
+                                <p class="text-gray-700">
+                                    Parent-Teacher conferences scheduled for next week. Please book your slot.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <a href="#new-message" class="btn-primary w-full text-center">
+                                <i class="fas fa-pen mr-2"></i> Send New Message
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column -->
+                <div class="space-y-8">
+                    <!-- Child's Progress -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                        <h2 class="text-xl font-bold text-gray-800 mb-6">Emily's Progress</h2>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium text-gray-700">Social Skills</span>
+                                    <span class="font-bold text-gray-800">92%</span>
+                                </div>
+                                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-green-500 rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium text-gray-700">Language Development</span>
+                                    <span class="font-bold text-gray-800">85%</span>
+                                </div>
+                                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-500 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium text-gray-700">Cognitive Skills</span>
+                                    <span class="font-bold text-gray-800">78%</span>
+                                </div>
+                                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-yellow-500 rounded-full" style="width: 78%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium text-gray-700">Physical Development</span>
+                                    <span class="font-bold text-gray-800">95%</span>
+                                </div>
+                                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-purple-500 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <a href="#detailed-report" class="text-indigo-600 font-medium flex items-center">
+                                View Detailed Progress Report <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Upcoming Events -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-bold text-gray-800">Upcoming Events</h2>
+                            <a href="#calendar" class="text-indigo-600 text-sm font-medium">View Calendar</a>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center p-4 bg-indigo-50 rounded-lg">
+                                <div class="text-center mr-4">
+                                    <div class="text-lg font-bold text-indigo-600">15</div>
+                                    <div class="text-sm text-gray-600">NOV</div>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-gray-800">Parent-Teacher Conference</h4>
+                                    <p class="text-gray-600 text-sm">3:00 PM - 4:00 PM</p>
+                                </div>
+                                <span class="badge badge-info">Confirmed</span>
+                            </div>
+                            
+                            <div class="flex items-center p-4 bg-green-50 rounded-lg">
+                                <div class="text-center mr-4">
+                                    <div class="text-lg font-bold text-green-600">22</div>
+                                    <div class="text-sm text-gray-600">NOV</div>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-gray-800">Art Exhibition</h4>
+                                    <p class="text-gray-600 text-sm">10:00 AM - 12:00 PM</p>
+                                </div>
+                                <span class="badge badge-success">RSVP Sent</span>
+                            </div>
+                            
+                            <div class="flex items-center p-4 bg-yellow-50 rounded-lg">
+                                <div class="text-center mr-4">
+                                    <div class="text-lg font-bold text-yellow-600">28</div>
+                                    <div class="text-sm text-gray-600">NOV</div>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-gray-800">Thanksgiving Celebration</h4>
+                                    <p class="text-gray-600 text-sm">9:00 AM - 11:00 AM</p>
+                                </div>
+                                <span class="badge badge-warning">Action Needed</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <a href="#add-event" class="text-indigo-600 font-medium flex items-center">
+                                <i class="fas fa-plus-circle mr-2"></i> Add to My Calendar
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="bg-gradient-to-r from-indigo-500 to-green-500 text-white rounded-2xl p-6 card-hover">
+                        <h2 class="text-xl font-bold mb-6">Quick Actions</h2>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <a href="#report-absence" class="bg-white bg-opacity-20 hover:bg-opacity-30 p-4 rounded-lg text-center transition">
+                                <i class="fas fa-calendar-times text-2xl mb-2"></i>
+                                <div class="font-medium">Report Absence</div>
+                            </a>
+                            
+                            <a href="#make-payment" class="bg-white bg-opacity-20 hover:bg-opacity-30 p-4 rounded-lg text-center transition">
+                                <i class="fas fa-credit-card text-2xl mb-2"></i>
+                                <div class="font-medium">Make Payment</div>
+                            </a>
+                            
+                            <a href="#download-report" class="bg-white bg-opacity-20 hover:bg-opacity-30 p-4 rounded-lg text-center transition">
+                                <i class="fas fa-download text-2xl mb-2"></i>
+                                <div class="font-medium">Download Report</div>
+                            </a>
+                            
+                            <a href="#update-info" class="bg-white bg-opacity-20 hover:bg-opacity-30 p-4 rounded-lg text-center transition">
+                                <i class="fas fa-user-edit text-2xl mb-2"></i>
+                                <div class="font-medium">Update Info</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-indigo-100 p-2 rounded-full">
+                            <i class="fas fa-child text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold">Little Sprouts</h2>
+                            <p class="text-xs text-gray-300">Parent Dashboard</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400 text-sm">
+                        Need help? Contact support: <a href="mailto:support@littlesprouts.edu" class="text-indigo-400">support@littlesprouts.edu</a>
+                    </p>
+                    <p class="text-gray-500 text-sm mt-2">
+                        &copy; 2023 Little Sprouts Kindergarten. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
